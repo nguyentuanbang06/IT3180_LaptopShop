@@ -1,8 +1,10 @@
 package laptopshop.domain.dto;
 
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import laptopshop.service.validator.RegisterChecked;
+import laptopshop.service.validator.StrongPassword;
 
 @RegisterChecked
 public class RegisterDTO {
@@ -11,8 +13,11 @@ public class RegisterDTO {
     private String firstName;
     private String lastName;
 
+    @NotBlank(message = "Email không được để trống")
+    @Email(message = "Email không hợp lệ", regexp = "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+$")
     private String email;
-    @Size(min = 3, message = "Password tối thiểu phải có 6 kí tự !")
+
+    @StrongPassword(message = "Password phải có tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt!")
     private String password;
 
     private String confirmPassword;

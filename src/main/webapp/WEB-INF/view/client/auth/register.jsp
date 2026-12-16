@@ -40,7 +40,7 @@ uri="http://www.springframework.org/tags/form" %>
                                     <div class="card-body">
                                         <form:form
                                             method="post"
-                                            action="<c:url value='/register' />"
+                                            action="/register"
                                             modelAttribute="registerUser"
                                         >
                                             <input
@@ -48,9 +48,9 @@ uri="http://www.springframework.org/tags/form" %>
                                                 name="${_csrf.parameterName}"
                                                 value="${_csrf.token}"
                                             />
-                                            <c:set var="errorPassword">
+                                            <c:set var="errorFirstName">
                                                 <form:errors
-                                                    path="confirmPassword"
+                                                    path="firstName"
                                                     cssClass="invalid-feedback"
                                                 />
                                             </c:set>
@@ -60,13 +60,25 @@ uri="http://www.springframework.org/tags/form" %>
                                                     cssClass="invalid-feedback"
                                                 />
                                             </c:set>
+                                            <c:set var="errorPassword">
+                                                <form:errors
+                                                    path="password"
+                                                    cssClass="invalid-feedback"
+                                                />
+                                            </c:set>
+                                            <c:set var="errorConfirmPassword">
+                                                <form:errors
+                                                    path="confirmPassword"
+                                                    cssClass="invalid-feedback"
+                                                />
+                                            </c:set>
                                             <div class="row mb-3">
                                                 <div class="col-md-6">
                                                     <div
                                                         class="form-floating mb-3 mb-md-0"
                                                     >
                                                         <form:input
-                                                            class="form-control"
+                                                            class="form-control ${not empty errorFirstName ? 'is-invalid' : ''}"
                                                             type="text"
                                                             placeholder="Enter your first name"
                                                             path="firstName"
@@ -75,6 +87,7 @@ uri="http://www.springframework.org/tags/form" %>
                                                             for="inputFirstName"
                                                             >First name</label
                                                         >
+                                                        ${errorFirstName}
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
@@ -122,7 +135,7 @@ uri="http://www.springframework.org/tags/form" %>
                                                         class="form-floating mb-3 mb-md-0"
                                                     >
                                                         <form:input
-                                                            class="form-control"
+                                                            class="form-control ${not empty errorConfirmPassword ? 'is-invalid' : ''}"
                                                             type="password"
                                                             placeholder="Confirm password"
                                                             path="confirmPassword"
@@ -131,6 +144,7 @@ uri="http://www.springframework.org/tags/form" %>
                                                             >Confirm
                                                             Password</label
                                                         >
+                                                        ${errorConfirmPassword}
                                                     </div>
                                                 </div>
                                             </div>

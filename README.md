@@ -153,6 +153,8 @@ INSERT INTO roles (name, description) VALUES
 ## Thông tin đồ án
 
 - **Học phần:** IT3180 — Nhập môn Công nghệ Phần mềm
+- **Giảng viên hướng dẫn:** Nguyễn Nhất Hải
+- **Nhóm thực hiện:** Nhóm 7
 - **Thành viên nhóm:**
 
 | STT | Họ và tên | MSSV | Email |
